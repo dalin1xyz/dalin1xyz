@@ -20,54 +20,30 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden; /* Отключаем прокрутку самого браузера */
+            overflow: hidden;
             position: relative;
         }
 
-        /* 1. БЕСКОНЕЧНЫЙ БЕГУЩИЙ ТЕКСТ НА ФОНЕ */
-        .background-ticker {
-            position: absolute;
+        /* 1. ФОН С СОБАКОЙ И ЗАТЕМНЕНИЕМ */
+        .background-image {
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: 1; /* Оставляем глубоко на заднем плане */
-            opacity: 0.06; /* Легкий, фоновый текст */
-            font-size: 14px;
-            line-height: 1.8;
-            letter-spacing: 1px;
-            word-wrap: break-word;
-            user-select: none;
-            pointer-events: none; /* Важно: клики проходят насквозь к кнопкам! */
-            overflow: hidden;
-        }
-
-        /* Контейнер с анимацией бесконечного скролла вверх */
-        .ticker-content {
-            display: flex;
-            flex-direction: column;
-            animation: scrollUpInfinite 60s linear infinite; 
-        }
-
-        .ticker-block {
-            width: 100%;
-            padding: 10px;
-        }
-
-        /* Бесшовное зацикливание текста */
-        @keyframes scrollUpInfinite {
-            0% {
-                transform: translateY(0);
-            }
-            100% {
-                transform: translateY(-50%);
-            }
+            z-index: 1;
+            /* Замените dog.jpg на точное имя файла с собакой на GitHub */
+            background-image: linear-gradient(rgba(10, 14, 12, 0.72), rgba(10, 14, 12, 0.85)), url('dog.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            pointer-events: none;
         }
 
         /* 2. ОСНОВНОЙ КОНТЕНТ (КАРТОЧКА) */
         .container {
             position: relative;
-            z-index: 10; /* Поднимаем карточку выше фона, чтобы кнопки работали */
+            z-index: 10;
             width: 100%;
             max-width: 580px;
             padding: 40px 20px;
@@ -88,10 +64,11 @@
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
 
-        /* НАСТОЯЩИЙ ИНДИКАТОР "В СЕТИ" */
+        /* Индикатор "В сети" */
         .status-dot {
             position: absolute;
             bottom: 4px;       
@@ -105,7 +82,6 @@
             animation: pulse-online 2.5s infinite ease-in-out; 
         }
 
-        /* Анимация пульсации зеленого индикатора "В сети" */
         @keyframes pulse-online {
             0% {
                 transform: scale(1);
@@ -127,14 +103,16 @@
             font-weight: 700;
             margin-bottom: 16px;
             letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
         }
 
         .description {
             font-size: 14px;
-            color: #cccccc;
+            color: #e0e0e0;
             line-height: 1.6;
             margin-bottom: 30px;
             font-weight: 300;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
         }
 
         .description p {
@@ -147,28 +125,28 @@
             flex-direction: column;
             gap: 16px;
             position: relative;
-            z-index: 20; /* Самый высокий приоритет для нажатий */
+            z-index: 20;
         }
 
         .btn {
             display: block;
             width: 100%;
             padding: 16px;
-            background-color: #121815;
+            background-color: rgba(18, 24, 21, 0.85);
+            backdrop-filter: blur(8px);
             color: #ffffff;
             text-decoration: none;
             font-size: 15px;
             font-weight: 500;
             border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             transition: all 0.3s ease;
             cursor: pointer;
         }
 
-        /* Эффекты подсветки при наведении */
         /* Threads — Белая */
         .btn-threads:hover {
-            background-color: #1c2320;
+            background-color: rgba(28, 35, 32, 0.95);
             border-color: #ffffff;
             box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
             transform: translateY(-2px);
@@ -176,7 +154,7 @@
 
         /* Instagram — Розовая */
         .btn-instagram:hover {
-            background-color: #1c2320;
+            background-color: rgba(28, 35, 32, 0.95);
             border-color: #e1306c;
             box-shadow: 0 0 15px rgba(225, 48, 108, 0.5);
             transform: translateY(-2px);
@@ -184,7 +162,7 @@
 
         /* TikTok — Зеленая (Неоновая) */
         .btn-tiktok:hover {
-            background-color: #1c2320;
+            background-color: rgba(28, 35, 32, 0.95);
             border-color: #00ff66;
             box-shadow: 0 0 15px rgba(0, 255, 102, 0.5);
             transform: translateY(-2px);
@@ -193,25 +171,16 @@
 </head>
 <body>
 
-    <!-- Задний фон: Идеально зацикленный бегущий текст -->
-    <div class="background-ticker">
-        <div class="ticker-content">
-            <div class="ticker-block">
-                Пустота внутри... Время бежит... Мы лишь тени... Забытые сны... Тишина громче слов... В поисках истины... Одиночество в толпе... Память стирается... Не оглядывайся... Только вперед... Иллюзия реальности... Тень прошлого... Шаг в никуда... Бесконечность... Вспышка света... Путь в никуда... Тонкая грань... Эхо слов... Смысл потерян... Тьма сгущается... Вспышка надежды... Осколки памяти... Сквозь мглу... Неизбежность... Вне системы... Серый шум... Пустота внутри... Время бежит... Мы лишь тени... Забытые сны... Тишина громче слов... В поисках истины... Одиночество в толпе... Память стирается... Не оглядывайся... Только вперед... Иллюзия реальности... Тень прошлого... Шаг в никуда... Бесконечность... Вспышка света... Путь в никуда... Тонкая грань... Эхо слов... Смысл потерян... Тьма сгущается... Вспышка надежды... Осколки памяти... Сквозь мглу... Неизбежность... Вне системы... Серый шум... Пустота внутри... Время бежит... Мы лишь тени... Забытые сны... Тишина громче слов... В поисках истины... Одиночество в толпе... Память стирается... Не оглядывайся... Только вперед... Иллюзия реальности... Тень прошлого... Шаг в никуда... Бесконечность... Вспышка света... Путь в никуда... Тонкая грань... Эхо слов... Смысл потерян... Тьма сгущается... Вспышка надежды... Осколки памяти... Сквозь мглу... Неизбежность... Вне системы... Серый шум...
-            </div>
-            <div class="ticker-block">
-                Пустота внутри... Время бежит... Мы лишь тени... Забытые сны... Тишина громче слов... В поисках истины... Одиночество в толпе... Память стирается... Не оглядывайся... Только вперед... Иллюзия реальности... Тень прошлого... Шаг в никуда... Бесконечность... Вспышка света... Путь в никуда... Тонкая грань... Эхо слов... Смысл потерян... Тьма сгущается... Вспышка надежды... Осколки памяти... Сквозь мглу... Неизбежность... Вне системы... Серый шум... Пустота внутри... Время бежит... Мы лишь тени... Забытые сны... Тишина громче слов... В поисках истины... Одиночество в толпе... Память стирается... Не оглядывайся... Только вперед... Иллюзия реальности... Тень прошлого... Шаг в никуда... Бесконечность... Вспышка света... Путь в никуда... Тонкая грань... Эхо слов... Смысл потерян... Тьма сгущается... Вспышка надежды... Осколки памяти... Сквозь мглу... Неизбежность... Вне системы... Серый шум... Пустота внутри... Время бежит... Мы лишь тени... Забытые сны... Тишина громче слов... В поисках истины... Одиночество в толпе... Память стирается... Не оглядывайся... Только вперед... Иллюзия реальности... Тень прошлого... Шаг в никуда... Бесконечность... Вспышка света... Путь в никуда... Тонкая грань... Эхо слов... Смысл потерян... Тьма сгущается... Вспышка надежды... Осколки памяти... Сквозь мглу... Неизбежность... Вне системы... Серый шум...
-            </div>
-        </div>
-    </div>
+    <!-- Задний фон с собакой -->
+    <div class="background-image"></div>
 
     <!-- Основной блок визитки -->
     <div class="container">
         
         <!-- Аватар -->
         <div class="avatar-wrapper">
-            <!-- Путь к изображению в репозитории GitHub -->
-            <img src="site_chp.jpg" alt="dalin1xyz" class="avatar">
+            <!-- Замените book.jpg на точное имя файла с книгой на GitHub -->
+            <img src="book.jpg" alt="dalin1xyz" class="avatar">
             <div class="status-dot"></div>
         </div>
 
@@ -226,7 +195,7 @@
         </div>
 
         <!-- Ссылки на соцсети -->
-       <div class="links-list">
+        <div class="links-list">
             <a href="https://threads.com/@dalin1xyz" target="_blank" class="btn btn-threads">Threads</a>
             <a href="https://instagram.com/dalin1xyz" target="_blank" class="btn btn-instagram">Instagram</a>
             <a href="https://tiktok.com/@dalin1xyz" target="_blank" class="btn btn-tiktok">TikTok</a>
