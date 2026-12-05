@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>dalin1xyz | Fragment of Reality</title>
     <style>
-        /* Базовые настройки страницы */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -20,11 +19,45 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow-x: hidden;
+            overflow: hidden;
             position: relative;
         }
 
-        /* ОСНОВНОЙ КОНТЕНТ (КАРТОЧКА) */
+        /* 1. БЕСКОНЕЧНЫЙ БЕГУЩИЙ ТЕКСТ НА ФОНЕ */
+        .background-ticker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.05;
+            font-size: 14px;
+            line-height: 1.9;
+            letter-spacing: 1px;
+            word-wrap: break-word;
+            user-select: none;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .ticker-content {
+            display: flex;
+            flex-direction: column;
+            animation: scrollUpInfinite 85s linear infinite;
+        }
+
+        .ticker-block {
+            width: 100%;
+            padding: 12px;
+        }
+
+        @keyframes scrollUpInfinite {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        /* 2. ОСНОВНОЙ КОНТЕНТ */
         .container {
             position: relative;
             z-index: 10;
@@ -35,7 +68,6 @@
             margin: 0 auto;
         }
 
-        /* Аватарка с зеленым светящимся индикатором */
         .avatar-wrapper {
             position: relative;
             width: 110px;
@@ -52,18 +84,17 @@
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
 
-        /* Индикатор "В сети" */
         .status-dot {
             position: absolute;
-            bottom: 4px;       
-            right: 4px;        
-            width: 18px;       
+            bottom: 4px;
+            right: 4px;
+            width: 18px;
             height: 18px;
-            background-color: #00ff66; 
+            background-color: #00ff66;
             border-radius: 50%;
-            border: 3.5px solid #0a0e0c; 
-            box-shadow: 0 0 10px rgba(0, 255, 102, 0.8); 
-            animation: pulse-online 2.5s infinite ease-in-out; 
+            border: 3.5px solid #0a0e0c;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.8);
+            animation: pulse-online 2.5s infinite ease-in-out;
         }
 
         @keyframes pulse-online {
@@ -72,8 +103,8 @@
                 box-shadow: 0 0 8px 2px rgba(0, 255, 102, 0.6);
             }
             50% {
-                transform: scale(1.08); 
-                box-shadow: 0 0 16px 5px rgba(0, 255, 102, 0.9); 
+                transform: scale(1.08);
+                box-shadow: 0 0 16px 5px rgba(0, 255, 102, 0.9);
             }
             100% {
                 transform: scale(1);
@@ -81,7 +112,6 @@
             }
         }
 
-        /* Текстовые блоки */
         .username {
             font-size: 24px;
             font-weight: 700;
@@ -101,7 +131,7 @@
             margin-bottom: 12px;
         }
 
-        /* КНОПКИ-ССЫЛКИ */
+        /* 3. КНОПКИ-ССЫЛКИ */
         .links-list {
             display: flex;
             flex-direction: column;
@@ -125,7 +155,6 @@
             cursor: pointer;
         }
 
-        /* Telegram — Голубая */
         .btn-telegram:hover {
             background-color: #1c2320;
             border-color: #2AABEE;
@@ -133,7 +162,6 @@
             transform: translateY(-2px);
         }
 
-        /* Threads — Белая */
         .btn-threads:hover {
             background-color: #1c2320;
             border-color: #ffffff;
@@ -141,7 +169,6 @@
             transform: translateY(-2px);
         }
 
-        /* Instagram — Розовая */
         .btn-instagram:hover {
             background-color: #1c2320;
             border-color: #e1306c;
@@ -149,7 +176,6 @@
             transform: translateY(-2px);
         }
 
-        /* TikTok — Зеленая (Неоновая) */
         .btn-tiktok:hover {
             background-color: #1c2320;
             border-color: #00ff66;
@@ -159,6 +185,14 @@
     </style>
 </head>
 <body>
+
+    <!-- Задний фон: плавно бегущий снизу вверх текст -->
+    <div class="background-ticker">
+        <div class="ticker-content">
+            <div class="ticker-block" id="ticker-1"></div>
+            <div class="ticker-block" id="ticker-2"></div>
+        </div>
+    </div>
 
     <!-- Основной блок визитки -->
     <div class="container">
@@ -181,13 +215,20 @@
 
         <!-- Ссылки на соцсети -->
         <div class="links-list">
-            <a href="ССЫЛКА_НА_ВАШ_ТГ" target="_blank" class="btn btn-telegram">Telegram</a>
-            <a href="https://threads.com" target="_blank" class="btn btn-threads">Threads</a>
-            <a href="https://instagram.com" target="_blank" class="btn btn-instagram">Instagram</a>
-            <a href="https://tiktok.com" target="_blank" class="btn btn-tiktok">TikTok</a>
+            <a href="t.me/dalin1xyz" target="_blank" class="btn btn-telegram">Telegram</a>
+            <a href="https://threads.com/dalin1xyz" target="_blank" class="btn btn-threads">Threads</a>
+            <a href="https://instagram.com/dalin1xyz" target="_blank" class="btn btn-instagram">Instagram</a>
+            <a href="https://tiktok.com/dalin1xyz" target="_blank" class="btn btn-tiktok">TikTok</a>
         </div>
 
     </div>
+
+    <script>
+        const phrases = "Время не ждет... Создавай, а не потребляй... Ищи свои смыслы... Внутри тишины... Новая глава... Точка опоры... Мысли вслух... Тонкая грань... Путь к себе... Каждый выбор имеет вес... Не бойся пауз... Глубина важнее скорости... Настоящее происходит сейчас... Тишина расставляет всё по местам... Фокус на главном... Меньше шума, больше сути... Твой ритм — твои правила... Оставляй след, а не тень... Смысл рождается в действии... Учись слышать себя... Всё начинается с одной мысли... Свобода быть настоящим... Цени моменты ясности... Движение без суеты... Внутренний компас не врет... Смотри глубже поверхности... Время проверяет всё... Строй свою реальность... Не теряй ориентир... Каждая деталь важна... Вне чужих ожиданий... Тихий шаг вперед... Энергия следует за вниманием... Истина в простоте... Создавай пространство для идей... Наблюдай и осознавай... Перемены начинаются внутри... Выбирай качество, а не количество... Твоё внимание — твой главный ресурс... Сохраняй спокойствие в шторм... ";
+        const fullText = phrases.repeat(4);
+        document.getElementById('ticker-1').textContent = fullText;
+        document.getElementById('ticker-2').textContent = fullText;
+    </script>
 
 </body>
 </html>
