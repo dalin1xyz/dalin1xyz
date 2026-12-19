@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     
-    <!-- Скрипт Sender.net -->
+    <!-- Исправленный скрипт Sender.net -->
     <script>
       (function (s, e, n, d, er) {
         s['Sender'] = er;
@@ -272,10 +272,10 @@
 
         <!-- Ссылки на соцсети и кнопка уведомлений -->
         <div class="links-list">
-            <a href="https://t.me/dalin1xyz" target="_blank" class="btn btn-telegram">Telegram</a>
-            <a href="https://threads.com/@dalin1.xyz" target="_blank" class="btn btn-threads">Threads</a>
-            <a href="https://instagram.com/@dalin1.xyz" target="_blank" class="btn btn-instagram">Instagram</a>
-            <a href="https://tiktok.com/@dalin1.xyz" target="_blank" class="btn btn-tiktok">TikTok</a>
+            <a href="https://t.me" target="_blank" class="btn btn-telegram">Telegram</a>
+            <a href="https://threads.com" target="_blank" class="btn btn-threads">Threads</a>
+            <a href="https://instagram.com" target="_blank" class="btn btn-instagram">Instagram</a>
+            <a href="https://tiktok.com" target="_blank" class="btn btn-tiktok">TikTok</a>
 
             <!-- Кнопка раскрытия формы подписки -->
             <button type="button" class="btn btn-subscribe" onclick="toggleSubscribe()">Узнавать о новом первым</button>
@@ -289,5 +289,14 @@
     </div>
 
     <script>
+        // Восстановленный бегущий текст на фоне
         const phrases = "Время не ждет... Создавай, а не потребляй... Ищи свои смыслы... Внутри тишины... Новая глава... Точка опоры... Мысли вслух... Тонкая грань... Путь к себе... Каждый выбор имеет вес... Не бойся пауз... Глубина важнее скорости... Настоящее происходит сейчас... Тишина расставляет всё по местам... Фокус на главном... Меньше шума, больше сути... Твой ритм — твои правила... Оставляй след, а не тень... Смысл рождается в действии... Учись слышать себя... Всё начинается с одной мысли... Свобода быть настоящим... Цени моменты ясности... Движение без суеты... Внутренний компас не врет... Смотри глубже поверхности... Время проверяет всё... Строй свою реальность... Не теряй ориентир... Каждая деталь важна... Вне чужих ожиданий... Тихий шаг вперед... Энергия следует за вниманием... Истина в простоте... Создавай пространство для идей... Наблюдай и осознавай... Перемены начинаются внутри... Выбирай качество, а не количество... Твоё внимание — твой главный ресурс... Сохраняй спокойствие в шторм... ";
-        const fullText = phrases.repeat(4);
+const fullText = phrases.repeat(4);
+document.getElementById('ticker-1').textContent = fullText;
+document.getElementById('ticker-2').textContent = fullText;
+// Восстановленная функция открытия/закрытия формы подписки
+function toggleSubscribe() {
+const panel = document.getElementById('subscribe-panel');
+panel.classList.toggle('open');
+}
+
