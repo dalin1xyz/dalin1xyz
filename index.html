@@ -8,7 +8,6 @@
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     
-    <!-- Исправленный скрипт Sender.net -->
     <script>
       (function (s, e, n, d, er) {
         s['Sender'] = er;
@@ -43,7 +42,6 @@
             position: relative;
         }
 
-        /* 1. БЕСКОНЕЧНЫЙ БЕГУЩИЙ ТЕКСТ НА ФОНЕ */
         .background-ticker {
             position: fixed;
             top: 0;
@@ -77,7 +75,6 @@
             100% { transform: translateY(-50%); }
         }
 
-        /* 2. ОСНОВНОЙ КОНТЕНТ */
         .container {
             position: relative;
             z-index: 10;
@@ -132,7 +129,6 @@
             }
         }
 
-        /* Никнейм */
         .username {
             font-family: 'Playfair Display', Georgia, serif;
             font-style: italic;
@@ -154,7 +150,6 @@
             margin-bottom: 12px;
         }
 
-        /* 3. КНОПКИ-ССЫЛКИ */
         .links-list {
             display: flex;
             flex-direction: column;
@@ -207,7 +202,6 @@
             transform: translateY(-2px);
         }
 
-        /* 4. КНОПКА И БЛОК ПОДПИСКИ */
         .btn-subscribe {
             border-color: rgba(0, 255, 102, 0.2);
             color: #e6fff0;
@@ -228,7 +222,7 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 8px;
             animation: fadeIn 0.3s ease;
-            overflow: hidden;
+            min-height: 80px;
         }
 
         .subscribe-panel.open {
@@ -243,7 +237,6 @@
 </head>
 <body>
 
-    <!-- Задний фон: плавно бегущий снизу вверх текст -->
     <div class="background-ticker">
         <div class="ticker-content">
             <div class="ticker-block" id="ticker-1"></div>
@@ -251,52 +244,44 @@
         </div>
     </div>
 
-    <!-- Основной блок визитки -->
     <div class="container">
-        
-        <!-- Аватар -->
         <div class="avatar-wrapper">
             <img src="avatar.jpg" alt="dalin1xyz" class="avatar">
             <div class="status-dot"></div>
         </div>
 
-        <!-- Никнейм -->
         <div class="username">dalin1xyz</div>
 
-        <!-- Текст-описание -->
         <div class="description">
             <p>В мире, полном шума, я выбираю тишину и смыслы. Здесь нет лишних слов, только отражение того, что я создаю.</p>
             <p>Я верю, что aesthetic — это не только то, что мы видим, но и то, что мы чувствуем. Исследую границы цифрового пространства, фиксируя моменты, которые обычно ускользают.</p>
             <p>Добро пожаловать в мой фрагмент реальности.</p>
         </div>
 
-        <!-- Ссылки на соцсети и кнопка уведомлений -->
         <div class="links-list">
             <a href="https://t.me" target="_blank" class="btn btn-telegram">Telegram</a>
-            <a href="https://threads.com" target="_blank" class="btn btn-threads">Threads</a>
+            <a href="https://threads.net" target="_blank" class="btn btn-threads">Threads</a>
             <a href="https://instagram.com" target="_blank" class="btn btn-instagram">Instagram</a>
             <a href="https://tiktok.com" target="_blank" class="btn btn-tiktok">TikTok</a>
 
-            <!-- Кнопка раскрытия формы подписки -->
             <button type="button" class="btn btn-subscribe" onclick="toggleSubscribe()">Узнавать о новом первым</button>
 
-            <!-- Контейнер встроенной формы Sender.net -->
             <div id="subscribe-panel" class="subscribe-panel">
                 <div class="sender-form-field" data-sender-form-id="b8q6L5"></div>
             </div>
         </div>
-
     </div>
 
     <script>
-        // Восстановленный бегущий текст на фоне
         const phrases = "Время не ждет... Создавай, а не потребляй... Ищи свои смыслы... Внутри тишины... Новая глава... Точка опоры... Мысли вслух... Тонкая грань... Путь к себе... Каждый выбор имеет вес... Не бойся пауз... Глубина важнее скорости... Настоящее происходит сейчас... Тишина расставляет всё по местам... Фокус на главном... Меньше шума, больше сути... Твой ритм — твои правила... Оставляй след, а не тень... Смысл рождается в действии... Учись слышать себя... Всё начинается с одной мысли... Свобода быть настоящим... Цени моменты ясности... Движение без суеты... Внутренний компас не врет... Смотри глубже поверхности... Время проверяет всё... Строй свою реальность... Не теряй ориентир... Каждая деталь важна... Вне чужих ожиданий... Тихий шаг вперед... Энергия следует за вниманием... Истина в простоте... Создавай пространство для идей... Наблюдай и осознавай... Перемены начинаются внутри... Выбирай качество, а не количество... Твоё внимание — твой главный ресурс... Сохраняй спокойствие в шторм... ";
-const fullText = phrases.repeat(4);
-document.getElementById('ticker-1').textContent = fullText;
-document.getElementById('ticker-2').textContent = fullText;
-// Восстановленная функция открытия/закрытия формы подписки
-function toggleSubscribe() {
-const panel = document.getElementById('subscribe-panel');
-panel.classList.toggle('open');
-}
+        const fullText = phrases.repeat(4);
+        document.getElementById('ticker-1').textContent = fullText;
+        document.getElementById('ticker-2').textContent = fullText;
 
+        function toggleSubscribe() {
+            const panel = document.getElementById('subscribe-panel');
+            panel.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
