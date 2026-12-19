@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>dalin1xyz | Fragment of Reality</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
     
     <style>
         * {
@@ -335,12 +335,90 @@
         </div>
 
         <div class="links-list">
-            <a href="https://t.me" target="_blank" class="btn btn-telegram">Telegram</a>
-            <a href="https://threads.net" target="_blank" class="btn btn-threads">Threads</a>
-            <a href="https://instagram.com" target="_blank" class="btn btn-instagram">Instagram</a>
-            <a href="https://tiktok.com" target="_blank" class="btn btn-tiktok">TikTok</a>
+            <a href="https://t.me/dalin1xyz" target="_blank" class="btn btn-telegram">Telegram</a>
+            <a href="https://www.threads.net/@dalin1.xyz" target="_blank" class="btn btn-threads">Threads</a>
+            <a href="https://instagram.com/dalin1.xyz" target="_blank" class="btn btn-instagram">Instagram</a>
+            <a href="https://tiktok.com/@dalin1.xyz" target="_blank" class="btn btn-tiktok">TikTok</a>
 
-            <button type="button" class="btn btn-subscribe" onclick="openSubscribeModal()">Узнавать о новом первым</button>
+            <button type="button" class="btn btn-subscribe" id="open-modal-btn">Узнавать о новом первым</button>
         </div>
     </div>
 
+    <div id="subscribe-modal" class="modal-overlay">
+        <div class="modal-box" id="modal-box">
+            <button type="button" class="modal-close" id="close-modal-btn" aria-label="Закрыть">&times;</button>
+            <div class="modal-title">Узнавать о новом первым</div>
+            <div class="modal-subtitle">Оставь почту — пришлю уведомление, как только выйдет новый пост или видео</div>
+            
+            <form class="custom-form" id="subscribe-form">
+                <input type="email" id="subscriber-email" class="custom-input" placeholder="Твой email..." required>
+                <button type="submit" id="submit-btn" class="custom-submit">Готово</button>
+            </form>
+            <div id="form-status" class="form-status"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwRTUm437ZgMMf6CthK1HjQ29Hgl9vGiJ5ZJI2NUN-E7i3dwVpEMALC1-buw8rdYFXv/exec";
+
+            const phrases = "Время не ждет... Создавай, а не потребляй... Ищи свои смыслы... Внутри тишины... Новая глава... Точка опоры... Мысли вслух... Тонкая грань... Путь к себе... Каждый выбор имеет вес... Не бойся пауз... Глубина важнее скорости... Настоящее происходит сейчас... Тишина расставляет всё по местам... Фокус на главном... Меньше шума, больше сути... Твой ритм — твои правила... Оставляй след, а не тень... Смысл рождается в действии... Учись слышать себя... Всё начинается с одной мысли... Свобода быть настоящим... Цени моменты ясности... Движение без суеты... Внутренний компас не врет... Смотри глубже поверхности... Время проверяет всё... Строй свою реальность... Не теряй ориентир... Каждая деталь важна... Вне чужих ожиданий... Тихий шаг вперед... Энергия следует за вниманием... Истина в простоте... Создавай пространство для идей... Наблюдай и осознавай... Перемены начинаются внутри... Выбирай качество, а не количество... Твоё внимание — твой главный ресурс... Сохраняй спокойствие в шторм... ";
+            const fullText = phrases.repeat(4);
+            document.getElementById('ticker-1').textContent = fullText;
+            document.getElementById('ticker-2').textContent = fullText;
+
+            const modal = document.getElementById('subscribe-modal');
+            const openBtn = document.getElementById('open-modal-btn');
+            const closeBtn = document.getElementById('close-modal-btn');
+            const form = document.getElementById('subscribe-form');
+
+            openBtn.addEventListener('click', function() {
+                modal.classList.add('open');
+            });
+
+            closeBtn.addEventListener('click', function() {
+                modal.classList.remove('open');
+            });
+
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('open');
+                }
+            });
+
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const emailInput = document.getElementById('subscriber-email');
+                const submitBtn = document.getElementById('submit-btn');
+                const statusBox = document.getElementById('form-status');
+                const email = emailInput.value.trim();
+
+                if (!email) return;
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Сохраняю...";
+
+                try {
+                    await fetch(SCRIPT_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain" },
+                        body: JSON.stringify({ email: email })
+                    });
+                    emailInput.value = "";
+                    statusBox.style.color = "#00ff66";
+                    statusBox.textContent = "Готово! Теперь ты в списке уведомлений.";
+                    statusBox.style.display = "block";
+                } catch (err) {
+                    statusBox.style.color = "#ff5555";
+                    statusBox.textContent = "Ошибка отправки. Попробуй ещё раз.";
+                    statusBox.style.display = "block";
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Готово";
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
