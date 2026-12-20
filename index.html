@@ -21,7 +21,8 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             min-height: 100vh;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+            justify-content: space-between;
             align-items: center;
             overflow-x: hidden;
             position: relative;
@@ -60,12 +61,20 @@
             100% { transform: translateY(-50%); }
         }
 
-        .container {
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
             position: relative;
             z-index: 10;
+        }
+
+        .container {
             width: 100%;
             max-width: 580px;
-            padding: 40px 20px;
+            padding: 40px 20px 20px;
             text-align: center;
             margin: 0 auto;
         }
@@ -190,6 +199,39 @@
             transform: translateY(-2px);
         }
 
+        /* Футер сайта */
+        .site-footer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 580px;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666666;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            margin-bottom: 6px;
+        }
+
+        .footer-link {
+            color: #888888;
+            text-decoration: underline;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: #00ff66;
+        }
+
+        /* Модальные окна */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -197,7 +239,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.78);
+            background: rgba(0, 0, 0, 0.8);
             backdrop-filter: blur(6px);
             z-index: 9999;
             justify-content: center;
@@ -220,6 +262,15 @@
             padding: 32px 24px 26px;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
             text-align: center;
+        }
+
+        .modal-box.privacy-box {
+            max-width: 640px;
+            max-height: 82vh;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            padding: 28px 24px 24px;
         }
 
         .modal-close {
@@ -275,6 +326,62 @@
             border-color: #00ff66;
         }
 
+        /* Чекбокс согласия */
+        .consent-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            text-align: left;
+            font-size: 12px;
+            color: #999999;
+            line-height: 1.4;
+            cursor: pointer;
+            margin: 2px 0 4px;
+        }
+
+        .consent-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            min-width: 16px;
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+            background-color: #0a0e0c;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .consent-checkbox:checked {
+            background-color: #00ff66;
+            border-color: #00ff66;
+        }
+
+        .consent-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 1px;
+            width: 5px;
+            height: 9px;
+            border: solid #0a0e0c;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .consent-link {
+            color: #cccccc;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .consent-link:hover {
+            color: #00ff66;
+        }
+
         .custom-submit {
             width: 100%;
             padding: 14px;
@@ -305,6 +412,58 @@
             display: none;
         }
 
+        /* Текст политики */
+        .privacy-content {
+            overflow-y: auto;
+            padding-right: 8px;
+            font-size: 13px;
+            color: #cccccc;
+            line-height: 1.65;
+            margin-top: 12px;
+        }
+
+        .privacy-content::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .privacy-content::-webkit-scrollbar-track {
+            background: #0a0e0c;
+            border-radius: 4px;
+        }
+
+        .privacy-content::-webkit-scrollbar-thumb {
+            background: #2b3530;
+            border-radius: 4px;
+        }
+
+        .privacy-content h3 {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 16px 0 6px;
+        }
+
+        .privacy-content p {
+            margin-bottom: 8px;
+        }
+
+        .privacy-content ul {
+            margin: 4px 0 10px 18px;
+        }
+
+        .privacy-content li {
+            margin-bottom: 4px;
+        }
+
+        .privacy-content a {
+            color: #00ff66;
+            text-decoration: none;
+        }
+
+        .privacy-content a:hover {
+            text-decoration: underline;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
@@ -320,80 +479,168 @@
         </div>
     </div>
 
-    <div class="container">
-        <div class="avatar-wrapper">
-            <img src="avatar.jpg" alt="dalin1xyz" class="avatar">
-            <div class="status-dot"></div>
-        </div>
+    <div class="main-wrapper">
+        <div class="container">
+            <div class="avatar-wrapper">
+                <img src="avatar.jpg" alt="dalin1xyz" class="avatar">
+                <div class="status-dot"></div>
+            </div>
 
-        <div class="username">dalin1xyz</div>
+            <div class="username">dalin1xyz</div>
 
-        <div class="description">
-            <p>В мире, полном шума, я выбираю тишину и смыслы. Здесь нет лишних слов, только отражение того, что я создаю.</p>
-            <p>Я верю, что aesthetic — это не только то, что мы видим, но и то, что мы чувствуем. Исследую границы цифрового пространства, фиксируя моменты, которые обычно ускользают.</p>
-            <p>Добро пожаловать в мой фрагмент реальности.</p>
-        </div>
+            <div class="description">
+                <p>В мире, полном шума, я выбираю тишину и смыслы. Здесь нет лишних слов, только отражение того, что я создаю.</p>
+                <p>Я верю, что aesthetic — это не только то, что мы видим, но и то, что мы чувствуем. Исследую границы цифрового пространства, фиксируя моменты, которые обычно ускользают.</p>
+                <p>Добро пожаловать в мой фрагмент реальности.</p>
+            </div>
 
-        <div class="links-list">
-            <a href="https://t.me/dalin1xyz" target="_blank" class="btn btn-telegram">Telegram</a>
-            <a href="https://www.threads.net/@dalin1.xyz" target="_blank" class="btn btn-threads">Threads</a>
-            <a href="https://instagram.com/dalin1.xyz" target="_blank" class="btn btn-instagram">Instagram</a>
-            <a href="https://tiktok.com/@dalin1.xyz" target="_blank" class="btn btn-tiktok">TikTok</a>
+            <div class="links-list">
+                <a href="https://t.me/dalin1xyz" target="_blank" class="btn btn-telegram">Telegram</a>
+                <a href="https://www.threads.net/@dalin1.xyz" target="_blank" class="btn btn-threads">Threads</a>
+                <a href="https://www.instagram.com/dalin1.xyz" target="_blank" class="btn btn-instagram">Instagram</a>
+                <a href="https://www.tiktok.com/@dalin1.xyz" target="_blank" class="btn btn-tiktok">TikTok</a>
 
-            <button type="button" class="btn btn-subscribe" id="open-modal-btn">Узнавать о новом первым</button>
+                <button type="button" class="btn btn-subscribe" id="open-modal-btn">Узнавать о новом первым</button>
+            </div>
         </div>
     </div>
 
+    <footer class="site-footer">
+        <div class="footer-links">
+            <button type="button" class="footer-link" id="open-privacy-footer">Политика в отношении обработки персональных данных</button>
+        </div>
+        <div>© 2026 dalin1xyz. Все права принадлежат администратору сайта и канала.</div>
+    </footer>
+
+    <!-- Окно подписки -->
     <div id="subscribe-modal" class="modal-overlay">
-        <div class="modal-box" id="modal-box">
+        <div class="modal-box">
             <button type="button" class="modal-close" id="close-modal-btn" aria-label="Закрыть">&times;</button>
             <div class="modal-title">Узнавать о новом первым</div>
             <div class="modal-subtitle">Оставь почту — пришлю уведомление, как только выйдет новый пост или видео</div>
             
             <form class="custom-form" id="subscribe-form">
-                <input type="email" id="subscriber-email" class="custom-input" placeholder="Твой email..." required>
+                <input type="email" id="subscriber-email" class="custom-input" placeholder="Твой email" required>
+                
+                <label class="consent-label">
+                    <input type="checkbox" id="consent-checkbox" class="consent-checkbox" required>
+                    <span>Я соглашаюсь с <span class="consent-link" id="open-privacy-form">Политикой в отношении обработки персональных данных</span></span>
+                </label>
+
                 <button type="submit" id="submit-btn" class="custom-submit">Готово</button>
             </form>
             <div id="form-status" class="form-status"></div>
         </div>
     </div>
 
+    <!-- Окно Политики конфиденциальности -->
+    <div id="privacy-modal" class="modal-overlay">
+        <div class="modal-box privacy-box">
+            <button type="button" class="modal-close" id="close-privacy-btn" aria-label="Закрыть">&times;</button>
+            <div class="modal-title">Политика в отношении обработки персональных данных</div>
+            <div class="privacy-content">
+                <h3>1. Общие положения</h3>
+                <p>1.1. Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта dalin1.xyz (далее — Сайт).</p>
+                <p>1.2. Администратором Сайта (Оператором) является владелец интернет-ресурса (далее — Администратор).</p>
+                <p>1.3. Политика разработана в соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З «О защите персональных данных».</p>
+                <p>1.4. Отправляя свои данные через форму подписки на Сайте, Пользователь выражает согласие с условиями настоящей Политики.</p>
+
+                <h3>2. Какие данные собираются и зачем</h3>
+                <p>2.1. Администратор собирает и обрабатывает исключительно адрес электронной почты (email), который Пользователь добровольно указывает при заполнении формы «Узнавать о новом первым» (или аналогичной) на Сайте.</p>
+                <p>2.2. Цель обработки данных: отправка Пользователю информационных уведомлений о выходе новых публикаций, статей и материалов в блоге, в том числе содержащие рекламные материалы.</p>
+                <p>2.3. Администратор не собирает и не обрабатывает иные персональные или технические данные (включая ФИО, номера телефонов, файлы cookie и данные аналитики).</p>
+
+                <h3>3. Порядок и условия обработки данных</h3>
+                <p>3.1. Обработка адреса электронной почты осуществляется с согласия Пользователя, которое он дает путем введения информации в соответствующем поле на сайте.</p>
+                <p>3.2. Администратор не передает адреса электронной почты третьим лицам, за исключением случаев, когда это необходимо для технической реализации рассылки (использование специализированных сервисов email-рассылок, которые обеспечивают конфиденциальность данных) либо по законному требованию государственных органов.</p>
+                <p>3.3. Адрес электронной почты хранится до момента отзыва Пользователем своего согласия (отписки от рассылки) или прекращения работы Сайта, путём написания письма на почту: <a href="mailto:info@dalin1.xyz">info@dalin1.xyz</a></p>
+
+                <h3>4. Права Пользователя и порядок отзыва согласия</h3>
+                <p>4.1. Пользователь имеет право в любой момент:</p>
+                <ul>
+                    <li>Отказаться от получения рассылки и отозвать согласие на обработку своего адреса электронной почты.</li>
+                    <li>Запросить информацию об обработке своих данных или потребовать их удаления.</li>
+                </ul>
+                <p>4.2. Как отписаться и удалить данные:</p>
+                <ul>
+                    <li>Направить запрос в свободной форме на электронную почту Администратора: <a href="mailto:info@dalin1.xyz">info@dalin1.xyz</a>. Запрос рассматривается в срок до 30 календарных дней.</li>
+                </ul>
+
+                <h3>5. Защита данных и заключительные положения</h3>
+                <p>5.1. Администратор принимает необходимые технические и организационные меры для защиты базы email-адресов от неправомерного доступа, утечки или случайного удаления.</p>
+                <p>5.2. Администратор вправе вносить изменения в настоящую Политику. Актуальная редакция Политики всегда доступна на этой странице Сайта.</p>
+            </div>
+        </div>
+    </div>
+
     <script>
         (function() {
-            const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwRTUm437ZgMMf6CthK1HjQ29Hgl9vGiJ5ZJI2NUN-E7i3dwVpEMALC1-buw8rdYFXv/exec";
+            const SCRIPT_ID = "AKfycbwRTUm437ZgMMf6CthK1HjQ29Hgl9vGiJ5ZJI2NUN-E7i3dwVpEMALC1-buw8rdYFXv";
+            const SCRIPT_URL = "https://script.google.com/macros/s/" + SCRIPT_ID + "/exec";
 
             const phrases = "Время не ждет... Создавай, а не потребляй... Ищи свои смыслы... Внутри тишины... Новая глава... Точка опоры... Мысли вслух... Тонкая грань... Путь к себе... Каждый выбор имеет вес... Не бойся пауз... Глубина важнее скорости... Настоящее происходит сейчас... Тишина расставляет всё по местам... Фокус на главном... Меньше шума, больше сути... Твой ритм — твои правила... Оставляй след, а не тень... Смысл рождается в действии... Учись слышать себя... Всё начинается с одной мысли... Свобода быть настоящим... Цени моменты ясности... Движение без суеты... Внутренний компас не врет... Смотри глубже поверхности... Время проверяет всё... Строй свою реальность... Не теряй ориентир... Каждая деталь важна... Вне чужих ожиданий... Тихий шаг вперед... Энергия следует за вниманием... Истина в простоте... Создавай пространство для идей... Наблюдай и осознавай... Перемены начинаются внутри... Выбирай качество, а не количество... Твоё внимание — твой главный ресурс... Сохраняй спокойствие в шторм... ";
             const fullText = phrases.repeat(4);
             document.getElementById('ticker-1').textContent = fullText;
             document.getElementById('ticker-2').textContent = fullText;
 
-            const modal = document.getElementById('subscribe-modal');
-            const openBtn = document.getElementById('open-modal-btn');
-            const closeBtn = document.getElementById('close-modal-btn');
+            const subscribeModal = document.getElementById('subscribe-modal');
+            const privacyModal = document.getElementById('privacy-modal');
+            const openModalBtn = document.getElementById('open-modal-btn');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const openPrivacyFooter = document.getElementById('open-privacy-footer');
+            const openPrivacyForm = document.getElementById('open-privacy-form');
+            const closePrivacyBtn = document.getElementById('close-privacy-btn');
             const form = document.getElementById('subscribe-form');
 
-            openBtn.addEventListener('click', function() {
-                modal.classList.add('open');
+            openModalBtn.addEventListener('click', function() {
+                subscribeModal.classList.add('open');
             });
 
-            closeBtn.addEventListener('click', function() {
-                modal.classList.remove('open');
+            closeModalBtn.addEventListener('click', function() {
+                subscribeModal.classList.remove('open');
             });
 
-            modal.addEventListener('click', function(e) {
-                if (e.target === modal) {
-                    modal.classList.remove('open');
+            subscribeModal.addEventListener('click', function(e) {
+                if (e.target === subscribeModal) {
+                    subscribeModal.classList.remove('open');
+                }
+            });
+
+            function openPrivacy(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                privacyModal.classList.add('open');
+            }
+
+            openPrivacyFooter.addEventListener('click', openPrivacy);
+            openPrivacyForm.addEventListener('click', openPrivacy);
+
+            closePrivacyBtn.addEventListener('click', function() {
+                privacyModal.classList.remove('open');
+            });
+
+            privacyModal.addEventListener('click', function(e) {
+                if (e.target === privacyModal) {
+                    privacyModal.classList.remove('open');
                 }
             });
 
             form.addEventListener('submit', async function(e) {
                 e.preventDefault();
                 const emailInput = document.getElementById('subscriber-email');
+                const consentCheckbox = document.getElementById('consent-checkbox');
                 const submitBtn = document.getElementById('submit-btn');
                 const statusBox = document.getElementById('form-status');
                 const email = emailInput.value.trim();
 
                 if (!email) return;
+
+                if (!consentCheckbox.checked) {
+                    statusBox.style.color = "#ff5555";
+                    statusBox.textContent = "Пожалуйста, подтвердите согласие с политикой.";
+                    statusBox.style.display = "block";
+                    return;
+                }
 
                 submitBtn.disabled = true;
                 submitBtn.textContent = "Сохраняю...";
@@ -406,6 +653,7 @@
                         body: JSON.stringify({ email: email })
                     });
                     emailInput.value = "";
+                    consentCheckbox.checked = false;
                     statusBox.style.color = "#00ff66";
                     statusBox.textContent = "Готово! Теперь ты в списке уведомлений.";
                     statusBox.style.display = "block";
