@@ -4,6 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>dalin1xyz | Fragment of Reality</title>
+    <meta name="description" content="В мире, полном шума, я выбираю тишину и смыслы. Добро пожаловать в мой фрагмент реальности — dalin1xyz.">
+    <meta name="theme-color" content="#0a0e0c">
+
+    <!-- Open Graph / превью при отправке ссылки в соцсети и мессенджеры -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dalin1.xyz/">
+    <meta property="og:title" content="dalin1xyz | Fragment of Reality">
+    <meta property="og:description" content="В мире, полном шума, я выбираю тишину и смыслы. Исследую границы цифрового пространства, фиксируя моменты, которые обычно ускользают.">
+    <meta property="og:image" content="https://dalin1.xyz/avatar.jpg">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="dalin1xyz | Fragment of Reality">
+    <meta name="twitter:description" content="В мире, полном шума, я выбираю тишину и смыслы. Добро пожаловать в мой фрагмент реальности.">
+    <meta name="twitter:image" content="https://dalin1.xyz/avatar.jpg">
+
+    <!-- Favicon для вкладки браузера -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0e0c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2300ff66'/%3E%3C/svg%3E">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
@@ -59,6 +78,49 @@
         @keyframes scrollUpInfinite {
             0% { transform: translateY(0); }
             100% { transform: translateY(-50%); }
+        }
+
+        /* Учёт системной настройки уменьшения анимации */
+        @media (prefers-reduced-motion: reduce) {
+            .ticker-content {
+                animation: none;
+            }
+            .status-dot {
+                animation: none;
+            }
+        }
+
+        /* Кнопка копирования ссылки / Поделиться */
+        .share-btn {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 50;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 12px;
+            background-color: rgba(18, 24, 21, 0.85);
+            backdrop-filter: blur(6px);
+            color: #cccccc;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .share-btn:hover {
+            color: #ffffff;
+            border-color: rgba(0, 255, 102, 0.45);
+            box-shadow: 0 0 12px rgba(0, 255, 102, 0.25);
+        }
+
+        .share-btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
         }
 
         .main-wrapper {
@@ -127,12 +189,78 @@
             font-size: 14px;
             color: #cccccc;
             line-height: 1.6;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
             font-weight: 300;
         }
 
         .description p {
             margin-bottom: 12px;
+        }
+
+        /* Карточка актуального / последнего релиза */
+        .featured-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, rgba(18, 24, 21, 0.95) 0%, rgba(14, 28, 21, 0.95) 100%);
+            border: 1px solid rgba(0, 255, 102, 0.22);
+            border-radius: 10px;
+            text-decoration: none;
+            color: #ffffff;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .featured-card:hover {
+            border-color: #00ff66;
+            box-shadow: 0 0 18px rgba(0, 255, 102, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .featured-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .featured-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #00ff66;
+            font-weight: 600;
+        }
+
+        .featured-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #00ff66;
+        }
+
+        .featured-title {
+            font-size: 14px;
+            color: #e6e6e6;
+            font-weight: 400;
+        }
+
+        .featured-arrow {
+            color: #00ff66;
+            font-size: 18px;
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+        }
+
+        .featured-card:hover .featured-arrow {
+            transform: translateX(3px);
         }
 
         .links-list {
@@ -144,7 +272,10 @@
         }
 
         .btn {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
             width: 100%;
             padding: 16px;
             background-color: #121815;
@@ -157,6 +288,18 @@
             border: 1px solid rgba(255, 255, 255, 0.05);
             transition: all 0.3s ease;
             cursor: pointer;
+        }
+
+        .btn-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            opacity: 0.85;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn:hover .btn-icon {
+            opacity: 1;
         }
 
         .btn-telegram:hover {
@@ -479,14 +622,23 @@
         </div>
     </div>
 
+    <button type="button" class="share-btn" id="share-btn" aria-label="Поделиться страницей">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+        </svg>
+        <span id="share-btn-text">Поделиться</span>
+    </button>
+
     <div class="main-wrapper">
         <div class="container">
             <div class="avatar-wrapper">
-                <img src="avatar.jpg" alt="dalin1xyz" class="avatar">
-                <div class="status-dot"></div>
+                <img src="avatar.jpg" alt="Аватар dalin1xyz" class="avatar">
+                <div class="status-dot" title="В сети"></div>
             </div>
 
-            <div class="username">dalin1xyz</div>
+            <h1 class="username">dalin1xyz</h1>
 
             <div class="description">
                 <p>В мире, полном шума, я выбираю тишину и смыслы. Здесь нет лишних слов, только отражение того, что я создаю.</p>
@@ -494,14 +646,57 @@
                 <p>Добро пожаловать в мой фрагмент реальности.</p>
             </div>
 
-            <div class="links-list">
-                <a href="https://t.me/dalin1xyz" target="_blank" class="btn btn-telegram">Telegram</a>
-                <a href="https://www.threads.net/@dalin1xyz" target="_blank" class="btn btn-threads">Threads</a>
-                <a href="https://www.instagram.com/dalin1xyz" target="_blank" class="btn btn-instagram">Instagram</a>
-                <a href="https://www.tiktok.com/@dalin1xyz" target="_blank" class="btn btn-tiktok">TikTok</a>
-                <a href="https://dalin-support.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-tiktok">Поддержка • Чат-бот</a>
+            <a href="https://t.me/dalin1xyz" target="_blank" rel="noopener noreferrer" class="featured-card">
+                <div class="featured-info">
+                    <span class="featured-badge">Актуальное</span>
+                    <span class="featured-title">Свежие мысли и фрагменты — в основном канале Telegram</span>
+                </div>
+                <span class="featured-arrow" aria-hidden="true">→</span>
+            </a>
 
-                <button type="button" class="btn btn-subscribe" id="open-modal-btn">Узнавать о новом первым</button>
+            <div class="links-list">
+                <a href="https://t.me/dalin1xyz" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    <span>Telegram</span>
+                </a>
+
+                <a href="https://www.threads.com/@dalin1xyz" target="_blank" rel="noopener noreferrer" class="btn btn-threads">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/>
+                    </svg>
+                    <span>Threads</span>
+                </a>
+
+                <a href="https://www.instagram.com/dalin1xyz" target="_blank" rel="noopener noreferrer" class="btn btn-instagram">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    <span>Instagram</span>
+                </a>
+
+                <a href="https://www.tiktok.com/@dalin1xyz" target="_blank" rel="noopener noreferrer" class="btn btn-tiktok">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                    <span>TikTok</span>
+                </a>
+
+                <a href="https://t.me/dalin1xyz_bot" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    <span>Поддержка • Чат-бот</span>
+                </a>
+
+                <button type="button" id="open-modal-btn" class="btn btn-subscribe">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <span>Узнавать о новом первым</span>
+                </button>
             </div>
         </div>
     </div>
@@ -514,18 +709,18 @@
     </footer>
 
     <!-- Окно подписки -->
-    <div id="subscribe-modal" class="modal-overlay">
+    <div id="subscribe-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="subscribe-modal-title">
         <div class="modal-box">
             <button type="button" class="modal-close" id="close-modal-btn" aria-label="Закрыть">&times;</button>
-            <div class="modal-title">Узнавать о новом первым</div>
-            <div class="modal-subtitle">Оставь почту — пришлю уведомление, как только выйдет новый пост или видео</div>
+            <div class="modal-title" id="subscribe-modal-title">Узнавать о новом первым</div>
+            <p class="modal-subtitle">Оставь почту — пришлю уведомление, как только выйдет новый пост или видео</p>
             
-            <form class="custom-form" id="subscribe-form">
+            <form id="subscribe-form" class="custom-form">
                 <input type="email" id="subscriber-email" class="custom-input" placeholder="Твой email" required>
                 
                 <label class="consent-label">
                     <input type="checkbox" id="consent-checkbox" class="consent-checkbox" required>
-                    <span>Я соглашаюсь с <span class="consent-link" id="open-privacy-form">Политикой в отношении обработки персональных данных</span></span>
+                    <span>Я согласен(на) на обработку email и ознакомлен(а) с <span class="consent-link" id="open-privacy-form">Политикой конфиденциальности</span></span>
                 </label>
 
                 <button type="submit" id="submit-btn" class="custom-submit">Готово</button>
@@ -535,10 +730,11 @@
     </div>
 
     <!-- Окно Политики конфиденциальности -->
-    <div id="privacy-modal" class="modal-overlay">
+    <div id="privacy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
         <div class="modal-box privacy-box">
             <button type="button" class="modal-close" id="close-privacy-btn" aria-label="Закрыть">&times;</button>
-            <div class="modal-title">Политика в отношении обработки персональных данных</div>
+            <div class="modal-title" id="privacy-modal-title">Политика в отношении обработки персональных данных</div>
+            
             <div class="privacy-content">
                 <h3>1. Общие положения</h3>
                 <p>1.1. Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта dalin1.xyz (далее — Сайт).</p>
@@ -592,8 +788,39 @@
             const openPrivacyForm = document.getElementById('open-privacy-form');
             const closePrivacyBtn = document.getElementById('close-privacy-btn');
             const form = document.getElementById('subscribe-form');
+            const statusBox = document.getElementById('form-status');
+            const shareBtn = document.getElementById('share-btn');
+            const shareBtnText = document.getElementById('share-btn-text');
+
+            // Кнопка «Поделиться» / копирование ссылки
+            shareBtn.addEventListener('click', async function() {
+                const pageUrl = window.location.href;
+                try {
+                    if (navigator.share) {
+                        await navigator.share({
+                            title: document.title,
+                            url: pageUrl
+                        });
+                    } else {
+                        await navigator.clipboard.writeText(pageUrl);
+                        shareBtnText.textContent = "Скопировано";
+                        shareBtn.style.borderColor = "#00ff66";
+                        shareBtn.style.color = "#00ff66";
+                        setTimeout(function() {
+                            shareBtnText.textContent = "Поделиться";
+                            shareBtn.style.borderColor = "";
+                            shareBtn.style.color = "";
+                        }, 2000);
+                    }
+                } catch (err) {
+                    // Пользователь отменил системное меню «Поделиться» или доступ к буферу ограничен
+                }
+            });
 
             openModalBtn.addEventListener('click', function() {
+                // Сброс предыдущего статуса при повторном открытии окна
+                statusBox.style.display = "none";
+                statusBox.textContent = "";
                 subscribeModal.classList.add('open');
             });
 
@@ -626,12 +853,22 @@
                 }
             });
 
+            // Закрытие модальных окон по клавише Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (privacyModal.classList.contains('open')) {
+                        privacyModal.classList.remove('open');
+                    } else if (subscribeModal.classList.contains('open')) {
+                        subscribeModal.classList.remove('open');
+                    }
+                }
+            });
+
             form.addEventListener('submit', async function(e) {
                 e.preventDefault();
                 const emailInput = document.getElementById('subscriber-email');
                 const consentCheckbox = document.getElementById('consent-checkbox');
                 const submitBtn = document.getElementById('submit-btn');
-                const statusBox = document.getElementById('form-status');
                 const email = emailInput.value.trim();
 
                 if (!email) return;
